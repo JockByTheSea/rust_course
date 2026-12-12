@@ -1,15 +1,25 @@
-use std::io;
+use std::io::{self, BufRead};
 
 fn main() {
-    // Already done for you: read one line of input into `name` and drop the
-    // Enter key from its end. A later lesson explains how this works.
-    let mut line = String::new();
-    io::stdin().read_line(&mut line).unwrap();
-    let name = line.trim_end_matches(|c| c == '\r' || c == '\n');
+    let stdin = io::stdin();
+    let mut digits = stdin.lock().lines();
+    let first = digits.next().unwrap().unwrap();
+    let second = digits.next().unwrap().unwrap();
+
+    let first = first.trim();
+    let first: i64 = first.parse().unwrap();
+
+    let second = second.trim();
+    let second: i64 = second.parse().unwrap();
+
+
 
     // TODO: print the two lines described in the exercise.
     // Use a {} placeholder for name; do not type any name yourself.
-    let _ = name;
-    println!("Hello, {}!", name);
-    println!("Welcome to Rust.");
+    let _ = (&first, &second);
+    let mut total: i64 = 0;
+    total += first;
+    println!("{}", total);
+    total += second;
+    println!("{}", total);
 }
